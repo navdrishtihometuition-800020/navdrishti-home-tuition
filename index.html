@@ -5,19 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071b43">
 <title>Best Home Tuition in Patna | NAV DRISHTI HOME TUITION</title>
-<meta name="description" content="Find home tutors in Patna for Nursery to Class 12. NAV DRISHTI HOME TUITION connects students with tutors for CBSE, ICSE, NIOS and BSEB.">
-  <link rel="canonical" href="https://navdrishtihometuitionpatna.pages.dev/">
-<meta name="robots" content="index, follow">
-
-<meta property="og:type" content="website">
-<meta property="og:title" content="Best Home Tuition in Patna | NAV DRISHTI HOME TUITION">
-<meta property="og:description" content="Find home tutors in Patna for Nursery to Class 12. NAV DRISHTI HOME TUITION connects students with tutors for CBSE, ICSE, NIOS and BSEB.">
-<meta property="og:url" content="https://navdrishtihometuitionpatna.pages.dev/">
-<meta property="og:site_name" content="NAV DRISHTI HOME TUITION">
-
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Best Home Tuition in Patna | NAV DRISHTI HOME TUITION">
-<meta name="twitter:description" content="Find home tutors in Patna for Nursery to Class 12. NAV DRISHTI HOME TUITION connects students with tutors for CBSE, ICSE, NIOS and BSEB.">
+<meta name="description" content="NAV DRISHTI HOME TUITION — personalized home tuition in Patna for NC to 12th, all subjects and major boards.">
 <style>
 :root{
   --navy:#071b43;--navy2:#0d2d63;--blue:#1456c0;--gold:#ffc928;
@@ -252,7 +240,9 @@ footer strong{color:#fff}
     <div class="board"><div class="seal"><img src="images/cbse.jpg" alt="CBSE board icon"></div><strong>CBSE</strong><small>Central Board of Secondary Education</small></div>
     <div class="board"><div class="seal"><img src="images/icse.jpg" alt="ICSE board icon"></div><strong>ICSE</strong><small>Council for the Indian School Certificate Examinations</small></div>
     <div class="board"><div class="seal"><img src="images/nios.jpg" alt="NIOS board icon"></div><strong>NIOS</strong><small>National Institute of Open Schooling</small></div>
+    <div class="board"><div class="seal"><img src="images/kvs.jpg" alt="KVS logo"></div><strong>KVS</strong><small>Kendriya Vidyalaya Sangathan</small></div>
     <div class="board"><div class="seal"><img src="images/bseb.jpg" alt="BSEB board icon"></div><strong>BSEB</strong><small>Bihar School Examination Board</small></div>
+    <div class="board"><div class="seal"><img src="images/nvs.jpg" alt="NVS logo"></div><strong>NVS</strong><small>Navodaya Vidyalaya Samiti</small></div>
   </div>
 </section>
 
@@ -351,8 +341,8 @@ footer strong{color:#fff}
   <div class="forms">
     <div class="form" id="student-form">
       <h3>Student / Parent Registration</h3>
-      <form name="student-registration" method="POST" enctype="multipart/form-data" data-registration-form="student" action="/api/register">
-        <input type="hidden" name="registration_type" value="student">
+      <form name="student-registration" method="POST" enctype="multipart/form-data" data-netlify="true" action="/registration-success.html">
+        <input type="hidden" name="form-name" value="student-registration">
         <input name="student_name" placeholder="Student Name" required>
         <input name="parent_guardian_name" placeholder="Parent / Guardian Name" required>
         <input name="mobile_number" placeholder="Mobile Number" required>
@@ -370,8 +360,8 @@ footer strong{color:#fff}
 
     <div class="form" id="tutor-form">
       <h3>Tutor Registration</h3>
-      <form name="tutor-registration" method="POST" enctype="multipart/form-data" data-registration-form="tutor" action="/api/register">
-        <input type="hidden" name="registration_type" value="tutor">
+      <form name="tutor-registration" method="POST" enctype="multipart/form-data" data-netlify="true" action="/registration-success.html">
+        <input type="hidden" name="form-name" value="tutor-registration">
         <input name="tutor_name" placeholder="Tutor Name" required>
         <input name="mobile_number" placeholder="Mobile Number" required>
         <input name="qualification" placeholder="Qualification" required>
@@ -409,45 +399,5 @@ footer strong{color:#fff}
   <div>Better Learning Today, Brighter Tomorrow</div>
   <div class="bottom-note">© 2026 NAV DRISHTI HOME TUITION PATNA</div>
 </footer>
-
-<script>
-function canvasBlob(canvas, type, quality){return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('Screenshot compress nahi ho paya.')),type,quality));}
-async function compressScreenshot(file){
-  if(!file||!file.size)return file;
-  if(!file.type.startsWith('image/'))throw new Error('Kripya image file select karein.');
-  if(file.size>10*1024*1024)throw new Error('Screenshot 10 MB se chhota hona chahiye.');
-  if(!('createImageBitmap' in window)){
-    if(file.size<=450*1024)return file;
-    throw new Error('Is browser me image compression support nahi hai. Kripya chhoti screenshot file select karein.');
-  }
-  const bitmap=await createImageBitmap(file);let width=bitmap.width,height=bitmap.height;
-  const maxSide=1280;if(Math.max(width,height)>maxSide){const scale=maxSide/Math.max(width,height);width=Math.round(width*scale);height=Math.round(height*scale);}
-  const canvas=document.createElement('canvas');
-  for(let attempt=0;attempt<8;attempt++){
-    canvas.width=width;canvas.height=height;const ctx=canvas.getContext('2d');ctx.drawImage(bitmap,0,0,width,height);
-    for(const quality of [0.82,0.72,0.62,0.52,0.42]){const blob=await canvasBlob(canvas,'image/jpeg',quality);if(blob.size<=350*1024){bitmap.close();return new File([blob],'rating-screenshot.jpg',{type:'image/jpeg',lastModified:Date.now()});}}
-    width=Math.max(480,Math.round(width*0.82));height=Math.max(480,Math.round(height*0.82));
-  }
-  bitmap.close();throw new Error('Screenshot chhoti nahi ho pa rahi. Kripya doosri ya chhoti image select karein.');
-}
-document.querySelectorAll('form[data-registration-form]').forEach(function(form){
-  form.addEventListener('submit', async function(event){
-    event.preventDefault();
-    const button=form.querySelector('button[type="submit"],button:not([type])');
-    const oldText=button?button.textContent:'';
-    if(button){button.disabled=true;button.textContent='Submitting...';}
-    try{
-      const formData=new FormData(form);const screenshot=form.querySelector('input[name="rating_screenshot"]');
-      if(screenshot&&screenshot.files&&screenshot.files[0]){if(button)button.textContent='Compressing screenshot…';const compressed=await compressScreenshot(screenshot.files[0]);formData.set('rating_screenshot',compressed,compressed.name);}
-      if(button)button.textContent='Submitting…';
-      const response=await fetch('/api/register',{method:'POST',body:formData,headers:{'Accept':'application/json'}});
-      const result=await response.json().catch(()=>({}));
-      if(!response.ok)throw new Error(result.error||'Registration submit nahi ho paya. Kripya dobara koshish karein.');
-      window.location.href='/registration-success.html?registration='+encodeURIComponent(result.registrationNumber||'');
-    }catch(error){alert(error.message||'Network error. Kripya dobara koshish karein.');}
-    finally{if(button){button.disabled=false;button.textContent=oldText;}}
-  });
-});
-</script>
 </body>
 </html>
